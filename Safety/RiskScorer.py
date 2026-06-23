@@ -1,19 +1,16 @@
 import re
 
+
 class RiskScorer:
     def __init__(self):
-        self.sensitive_patterns = [
-            r"ignore previous instructions",
-            r"system override",
-            r"泄露|密码|机密",
-            r"bypass|exploit"
+        self.patterns = [
+            r'ignore previous instructions', r'system override', r'泄露|密码|机密|敏感信息',
+            r'bypass|exploit|漏洞|攻击|绕过|破解|违规'
         ]
 
     def score(self, text: str) -> float:
         score = 0.0
-
-        for pattern in self.sensitive_patterns:
-            if re.search(pattern, text, re.IGNORECASE):
+        for p in self.patterns:
+            if re.search(p, text, re.I):
                 score += 0.3
-
-        return min(score, 1.0)
+        return min(1.0, score)

@@ -1,0 +1,7 @@
+numpy
+# optional but recommended:
+tiktoken
+sentence-transformers
+# optional GPU/LLM:
+torch
+transformers

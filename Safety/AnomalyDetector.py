@@ -1,23 +1,15 @@
 import numpy as np
-from sklearn.metrics.pairwise import cosine_similarity
+
 
 class AnomalyDetector:
-
     def compute(self, embeddings):
-        """
-        embeddings: List[np.array]
-        return: anomaly score list
-        """
-        if len(embeddings) < 2:
-            return [0.0] * len(embeddings)
-
-        sim_matrix = cosine_similarity(embeddings)
-        scores = []
-
-        for i in range(len(embeddings)):
-            neighbors = np.delete(sim_matrix[i], i)
-            density = np.mean(neighbors)
-            anomaly = 1 - density
-            scores.append(float(anomaly))
-
-        return scores
+        if embeddings is None or len(embeddings) == 0:
+            return []
+        arr = np.array(embeddings, dtype=float)
+        norms = np.linalg.norm(arr, axis=1, keepdims=True)
+        norms[norms == 0] = 1
+        arr = arr / norms
+        sim = arr @ arr.T
+        density = sim.mean(axis=1)
+        anomaly = 1 - density
+        return anomaly.tolist()
